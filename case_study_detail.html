@@ -1,0 +1,795 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buildora Construction Website — Case Study | Iqra Ibrahim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blush': '#F8E1E7',
+        'blush-light': '#FDF2F5',
+        'rose': '#F1C2CE',
+        'line': '#E7A9BA',
+        'accent': '#D98FA5',
+        'plum': '#A9607A',
+        'on-plum': '#FFFFFF',
+        'text': '#4A2A33',
+        'muted': '#6E4E58',
+        'white': '#FFFFFF',
+        'star': '#F5B301',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#A9607A',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F8E1E7',
+        'light-on-surface': '#4A2A33',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#6E4E58',
+        'light-outline': '#E7A9BA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section-mobile': '80px',
+        'section-desktop': '112px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'panel-expand': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .i { width: 22px; height: 22px; flex-shrink: 0; }
+    .project-card {
+      box-shadow: 0 4px 16px -4px rgba(74, 42, 51, 0.06);
+      transition: transform 0.55s ease-out, box-shadow 0.55s ease-out, border-color 0.55s ease-out;
+    }
+    .project-card:hover,
+    .project-card:focus-visible {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px -12px rgba(74, 42, 51, 0.16);
+    }
+    .project-card .project-media {
+      transition: transform 0.55s ease-out;
+    }
+    .project-card:hover .project-media,
+    .project-card:focus-visible .project-media {
+      transform: scale(1.05);
+    }
+    .project-card .card-subtext {
+      display: none;
+    }
+    .project-card:hover .card-subtext,
+    .project-card:focus-visible .card-subtext {
+      display: block;
+    }
+    .screen-slot-card {
+      box-shadow: 0 6px 20px -6px rgba(74, 42, 51, 0.08);
+      transition: transform 0.35s ease-out, box-shadow 0.35s ease-out, border-color 0.35s ease-out;
+    }
+    .screen-slot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -10px rgba(74, 42, 51, 0.16);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-card, .project-card .project-media, .screen-slot-card {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-blush text-text font-body min-h-[1024px] antialiased pb-24 lg:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Global Sticky Glass Header -->
+  <header class="sticky top-4 z-40 px-md md:px-lg">
+    <nav aria-label="Primary navigation" class="max-w-[1140px] mx-auto rounded-full bg-white/85 backdrop-blur-md border border-line px-lg py-2.5 flex items-center justify-between gap-md">
+      <a href="index.html#top" class="font-headline text-title-md text-text hover:text-plum transition-colors duration-state-change whitespace-nowrap min-h-[44px] inline-flex items-center focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-2 rounded-full px-xs" data-design-text-token="title-md">Iqra Ibrahim</a>
+
+      <div class="hidden lg:flex items-center gap-xl">
+        <a href="index.html#projects" class="font-label text-label-md text-text hover:text-plum transition-colors duration-state-change min-h-[44px] inline-flex items-center focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-2 rounded-full px-sm" data-design-text-token="label-md">Projects</a>
+        <a href="index.html#case-studies" class="font-label text-label-md text-text hover:text-plum transition-colors duration-state-change min-h-[44px] inline-flex items-center focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-2 rounded-full px-sm" data-design-text-token="label-md">Case studies</a>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <a href="index.html#contact" aria-label="Schedule via Google Calendar" title="Schedule on Google Calendar" class="hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full border border-line bg-white hover:border-accent transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-2">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CiAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTE0OC44ODIsNDcuMDY0bC00OC44ODIsLTVsLTQ4Ljg4Miw1bC01LDQ4Ljg4Mmw1LDQ4Ljg4Mmw0OC44ODIsNWw0OC44ODIsLTVsNSwtNDguODgyWiIvPgogIDxwYXRoIGZpbGw9IiMxQTczRTgiIGQ9Ik01MS4xMTgsMTQ0LjgyOGw5Ny43NjQsMGwwLC05Ny43NjRsLTk3Ljc2NCwweiIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik01MS4xMTgsMTQ0LjgyOGw5Ny43NjQsMGwwLC05Ny43NjRsLTk3Ljc2NCwweiIgb3BhY2l0eT0iMCIvPgogIDxyZWN0IHg9IjQ4IiB5PSI0OCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIxMDQiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZmlsbD0iIzQyODVGNCIgZD0iTTE1Miw0OEg0OGMtNC40LDAtOCwzLjYtOCw4djk2YzAsNC40LDMuNiw4LDgsOGgxMDRjNC40LDAsOC0zLjYsOC04VjU2QzE2MCw1MS42LDE1Ni40LDQ4LDE1Miw0OHogTTE0MiwxNDJINThWNThoODRWMTQyeiIvPgogIDxwYXRoIGZpbGw9IiMxOTY3RDIiIGQ9Ik0xNTIsNDhoLTEwdjk0aDE4VjU2QzE2MCw1MS42LDE1Ni40LDQ4LDE1Miw0OHoiLz4KICA8cGF0aCBmaWxsPSIjRUE0MzM1IiBkPSJNMTMyLDE2MGwyOC0yOGgtMjBjLTQuNCwwLTgsMy42LTgsOFYxNjB6Ii8+CiAgPHBhdGggZmlsbD0iI0ZCQkMwNCIgZD0iTTE0Miw1OHY4NGgxOFY1OEgxNDJ6Ii8+CiAgPHBhdGggZmlsbD0iIzM0QTg1MyIgZD0iTTQ4LDE2MGg4NHYtMThINDhWMTYweiIvPgogIDxwYXRoIGZpbGw9IiMxODgwMzgiIGQ9Ik00MCwxNDJ2MTBjMCw0LjQsMy42LDgsOCw4aDEwdi0xOEg0MHoiLz4KICA8cGF0aCBmaWxsPSIjMUE3M0U4IiBkPSJNNzcuNywxMjEuNmMtNC40LTIuOS03LjQtNy4yLTguNy0xMi4zbDkuNy00YzAuOCwzLjIsMi4zLDUuOCw0LjYsNy43YzIuMywxLjksNS4xLDIuOCw4LjMsMi44YzMuMywwLDYuMS0xLDguNC0zYzIuMy0yLDMuNS00LjUsMy41LTcuNmMwLTMuMi0xLjItNS43LTMuNy03LjdjLTIuNS0yLTUuNi0zLTkuMy0zaC01LjZ2LTkuNmg1YzMuMiwwLDUuOS0wLjksOC0yLjZjMi4xLTEuNywzLjItNC4xLDMuMi03YzAtMi43LTEtNC45LTIuOS02LjZjLTEuOS0xLjctNC40LTIuNS03LjMtMi41Yy0yLjksMC01LjMsMC44LTcuMSwyLjNjLTEuOCwxLjUtMywzLjYtMy43LDYuMmwtOS42LTRjMS4zLTQuMiwzLjctNy42LDcuMy0xMC4zYzMuNi0yLjcsOC00LDEzLjItNGMzLjksMCw3LjUsMC44LDEwLjYsMi4zYzMuMSwxLjUsNS42LDMuNiw3LjQsNi4zYzEuOCwyLjcsMi43LDUuNywyLjcsOS4xYzAsMy40LTAuOSw2LjQtMi42LDguOWMtMS43LDIuNS00LDQuNC02LjgsNS42djAuNmMzLjYsMS41LDYuNSwzLjcsOC43LDYuN2MyLjIsMywzLjMsNi41LDMuMywxMC42YzAsNC4xLTEsNy43LTMuMSwxMC45Yy0yLjEsMy4yLTQuOSw1LjctOC41LDcuNWMtMy42LDEuOC03LjcsMi43LTEyLjIsMi43Qzg2LjYsMTI2LDgyLjEsMTI0LjUsNzcuNywxMjEuNnoiLz4KICA8cGF0aCBmaWxsPSIjMUE3M0U4IiBkPSJNMTI2LjksODQuNGwtMTAuOSw3LjlsLTUuNS04LjNsMTkuMy0xMy45aDcuM3Y1NC42aC0xMC4yVjg0LjR6Ii8+Cjwvc3ZnPgo=" alt="Google Calendar" class="w-5 h-5">
+        </a>
+        <a href="index.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-full bg-plum text-on-plum font-label text-label-lg hover:bg-text transition-colors duration-state-change whitespace-nowrap focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-2">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-line bg-white text-text hover:border-accent transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-2">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-nav-panel" hidden class="lg:hidden max-w-[1140px] mx-auto mt-sm rounded-lg bg-white border border-line p-md flex flex-col gap-xs shadow-lg">
+      <a href="index.html#projects" class="min-h-[44px] px-md rounded-md flex items-center font-label text-label-lg text-text hover:bg-blush-light focus-visible:outline-2 focus-visible:outline-plum">Projects</a>
+      <a href="index.html#case-studies" class="min-h-[44px] px-md rounded-md flex items-center font-label text-label-lg text-text hover:bg-blush-light focus-visible:outline-2 focus-visible:outline-plum">Case studies</a>
+      <a href="index.html#contact" class="min-h-[44px] px-md rounded-md flex items-center gap-sm font-label text-label-lg text-text hover:bg-blush-light focus-visible:outline-2 focus-visible:outline-plum">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CiAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTE0OC44ODIsNDcuMDY0bC00OC44ODIsLTVsLTQ4Ljg4Miw1bC01LDQ4Ljg4Mmw1LDQ4Ljg4Mmw0OC44ODIsNWw0OC44ODIsLTVsNSwtNDguODgyWiIvPgogIDxwYXRoIGZpbGw9IiMxQTczRTgiIGQ9Ik01MS4xMTgsMTQ0LjgyOGw5Ny43NjQsMGwwLC05Ny43NjRsLTk3Ljc2NCwweiIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik01MS4xMTgsMTQ0LjgyOGw5Ny43NjQsMGwwLC05Ny43NjRsLTk3Ljc2NCwweiIgb3BhY2l0eT0iMCIvPgogIDxyZWN0IHg9IjQ4IiB5PSI0OCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIxMDQiIHJ4PSI4IiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZmlsbD0iIzQyODVGNCIgZD0iTTE1Miw0OEg0OGMtNC40LDAtOCwzLjYtOCw4djk2YzAsNC40LDMuNiw4LDgsOGgxMDRjNC40LDAsOC0zLjYsOC04VjU2QzE2MCw1MS42LDE1Ni40LDQ4LDE1Miw0OHogTTE0MiwxNDJINThWNThoODRWMTQyeiIvPgogIDxwYXRoIGZpbGw9IiMxOTY3RDIiIGQ9Ik0xNTIsNDhoLTEwdjk0aDE4VjU2QzE2MCw1MS42LDE1Ni40LDQ4LDE1Miw0OHoiLz4KICA8cGF0aCBmaWxsPSIjRUE0MzM1IiBkPSJNMTMyLDE2MGwyOC0yOGgtMjBjLTQuNCwwLTgsMy42LTgsOFYxNjB6Ii8+CiAgPHBhdGggZmlsbD0iI0ZCQkMwNCIgZD0iTTE0Miw1OHY4NGgxOFY1OEgxNDJ6Ii8+CiAgPHBhdGggZmlsbD0iIzM0QTg1MyIgZD0iTTQ4LDE2MGg4NHYtMThINDhWMTYweiIvPgogIDxwYXRoIGZpbGw9IiMxODgwMzgiIGQ9Ik00MCwxNDJ2MTBjMCw0LjQsMy42LDgsOCw4aDEwdi0xOEg0MHoiLz4KICA8cGF0aCBmaWxsPSIjMUE3M0U4IiBkPSJNNzcuNywxMjEuNmMtNC40LTIuOS03LjQtNy4yLTguNy0xMi4zbDkuNy00YzAuOCwzLjIsMi4zLDUuOCw0LjYsNy43YzIuMywxLjksNS4xLDIuOCw4LjMsMi44YzMuMywwLDYuMS0xLDguNC0zYzIuMy0yLDMuNS00LjUsMy41LTcuNmMwLTMuMi0xLjItNS43LTMuNy03LjdjLTIuNS0yLTUuNi0zLTkuMy0zaC01LjZ2LTkuNmg1YzMuMiwwLDUuOS0wLjksOC0yLjZjMi4xLTEuNywzLjItNC4xLDMuMi03YzAtMi43LTEtNC45LTIuOS02LjZjLTEuOS0xLjctNC40LTIuNS03LjMtMi41Yy0yLjksMC01LjMsMC44LTcuMSwyLjNjLTEuOCwxLjUtMywzLjYtMy43LDYuMmwtOS42LTRjMS4zLTQuMiwzLjctNy42LDcuMy0xMC4zYzMuNi0yLjcsOC00LDEzLjItNGMzLjksMCw3LjUsMC44LDEwLjYsMi4zYzMuMSwxLjUsNS42LDMuNiw3LjQsNi4zYzEuOCwyLjcsMi43LDUuNywyLjcsOS4xYzAsMy40LTAuOSw2LjQtMi42LDguOWMtMS43LDIuNS00LDQuNC02LjgsNS42djAuNmMzLjYsMS41LDYuNSwzLjcsOC43LDYuN2MyLjIsMywzLjMsNi41LDMuMywxMC42YzAsNC4xLTEsNy43LTMuMSwxMC45Yy0yLjEsMy4yLTQuOSw1LjctOC41LDcuNWMtMy42LDEuOC03LjcsMi43LTEyLjIsMi43Qzg2LjYsMTI2LDgyLjEsMTI0LjUsNzcuNywxMjEuNnoiLz4KICA8cGF0aCBmaWxsPSIjMUE3M0U4IiBkPSJNMTI2LjksODQuNGwtMTAuOSw3LjlsLTUuNS04LjNsMTkuMy0xMy45aDcuM3Y1NC42aC0xMC4yVjg0LjR6Ii8+Cjwvc3ZnPgo=" alt="Google Calendar" class="w-5 h-5">
+        <span>Schedule via Google Calendar</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Header (Blush, matching homepage) -->
+    <section class="w-full bg-blush border-b border-line py-section-mobile md:py-section-desktop px-md md:px-lg">
+      <div class="max-w-[1140px] mx-auto flex flex-col gap-xl">
+        <!-- Top Bar: Left Back Link -->
+        <div class="flex flex-wrap items-center justify-start gap-lg">
+          <a href="index.html#case-studies" class="inline-flex items-center gap-xs font-label text-label-md text-text hover:text-plum underline decoration-line underline-offset-4 transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-plum">
+            <span aria-hidden="true">←</span>
+            <span>Back to homepage</span>
+          </a>
+        </div>
+
+        <!-- Centered Title, Subtext & Tags -->
+        <div class="max-w-[720px] mx-auto text-center flex flex-col items-center gap-md">
+          <span id="cs-category" class="font-label text-label-md text-muted" data-design-text-token="label-md">Redesign · Web</span>
+          <h1 id="cs-title" class="font-display text-display-lg-mobile md:text-display-lg text-text text-balance" data-design-text-token="display-lg">Buildora Construction Website</h1>
+          <p id="cs-subtitle" class="font-body text-body-lg text-muted text-pretty" data-design-text-token="body-lg">A full-site SaaS redesign unifying product discovery, pricing clarity, and onboarding flows into one cohesive desktop experience.</p>
+          <div id="cs-tags" class="flex flex-wrap items-center justify-center gap-sm pt-xs"><span class="px-md py-1 rounded-full bg-white border border-line font-label text-label-sm text-text">Construction</span><span class="px-md py-1 rounded-full bg-white border border-line font-label text-label-sm text-text">SaaS</span><span class="px-md py-1 rounded-full bg-white border border-line font-label text-label-sm text-text">Web</span><span class="px-md py-1 rounded-full bg-white border border-line font-label text-label-sm text-text">Full site</span></div>
+        </div>
+
+        <!-- Primary Hero Preview -->
+        <div class="w-full h-72 sm:h-[420px] md:h-[520px] rounded-lg overflow-hidden bg-white border border-line">
+          <img id="cs-hero-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDuhwbmXnl1U8L7-tqY8t6IQSiVWvsUIus75EBMPn_FsvMsYlq_Jdji31xbyfwl1UI6Nrp8E3qQGu61dVhGv3qDtKL4Rc42FYaqAAoh9jg1SM2j3OElqUDvo7p9nNjyFsR3vsJ7YjZNiryH_Bp0eORVrJh37itcd2civJhuFMwfDadMjF5_jkIfUgmrU-4dvLfAi9TXN7IiMO6Np6ZSS3cog8JltC3dNECOUM-A8ycfJgh6WRDTABDLVP_Q3Z12y0pm" alt="Buildora Construction Website preview" class="w-full h-full object-cover object-center block">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Overview + Problem & Solution Cards -->
+    <section class="w-full bg-blush-light border-b border-line py-section-mobile md:py-section-desktop px-md md:px-lg">
+      <div class="max-w-[1140px] mx-auto flex flex-col gap-lg">
+        <!-- Concise Overview Card -->
+        <article class="bg-white border border-line rounded-lg p-lg md:p-xl flex flex-col md:flex-row md:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs max-w-[680px]">
+            <span class="font-label text-label-md text-plum" data-design-text-token="label-md">Overview</span>
+            <p id="cs-overview" class="font-body text-body-lg text-text text-pretty" data-design-text-token="body-lg">A complete marketing site for construction management software, designed across desktop, tablet, and mobile, with the sign-up flow and legal pages.</p>
+          </div>
+          <div class="md:border-l md:border-line md:pl-lg flex flex-col gap-xs shrink-0 md:max-w-[320px]">
+            <span class="font-label text-label-md text-muted" data-design-text-token="label-md">My role</span>
+            <p id="cs-role" class="font-body text-body-md text-text" data-design-text-token="body-md">UI/UX Designer — Full-site architecture, Figma component system, and auth/legal flow design.</p>
+          </div>
+        </article>
+
+        <!-- Problem & Solution Cards (Side by Side) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+          <article class="bg-white border border-line rounded-lg p-lg md:p-xl flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-blush-light border border-line text-plum shrink-0">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </span>
+              <h2 class="font-headline text-headline-md text-text" data-design-text-token="headline-md">The Problem</h2>
+            </div>
+            <p id="cs-problem" class="font-body text-body-lg text-muted text-pretty" data-design-text-token="body-lg">The previous site lacked a unified layout across marketing, pricing, and account creation flows, making product evaluation and onboarding feel fragmented.</p>
+          </article>
+
+          <article class="bg-white border border-line rounded-lg p-lg md:p-xl flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-plum text-on-plum shrink-0">
+                <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <h2 class="font-headline text-headline-md text-text" data-design-text-token="headline-md">The Solution</h2>
+            </div>
+            <p id="cs-solution" class="font-body text-body-lg text-muted text-pretty" data-design-text-token="body-lg">Unified every marketing, pricing, and onboarding route under one predictable component system so teams can evaluate features and sign up without friction.</p>
+            <ul id="cs-bullets" class="flex flex-col gap-xs pt-sm border-t border-line font-body text-body-md text-text"><li><strong class="text-text font-semibold">Full site scope:</strong> Eight core desktop pages structured for clear product discovery.</li><li><strong class="text-text font-semibold">Sign-up flow:</strong> Complete onboarding screens from registration to check-email confirmation.</li><li><strong class="text-text font-semibold">Legal pages:</strong> Dedicated privacy policy and terms views matching the core UI system.</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Structure / Process Section -->
+    <section class="w-full bg-white border-b border-line py-section-mobile md:py-section-desktop px-md md:px-lg">
+      <div class="max-w-[1140px] mx-auto flex flex-col gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-plum" data-design-text-token="label-md">Process</span>
+            <h2 class="font-headline text-headline-md text-text" data-design-text-token="headline-md">How it was structured</h2>
+          </div>
+          <p class="font-body text-body-md text-muted max-w-md">Three focused phases from information architecture to polished, handoff-ready screens.</p>
+        </div>
+        <div id="cs-process" class="grid grid-cols-1 md:grid-cols-3 gap-md"><div class="bg-blush-light/60 hover:bg-blush-light border border-line rounded-md transition-colors duration-state-change p-lg flex flex-col gap-sm"><span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-plum">Phase 01</span><h3 class="font-title text-title-md text-text">Audit &amp; Sitemap</h3><p class="font-body text-body-md text-muted">Grouped marketing, solutions, pricing, and auth routes into a predictable navigation structure.</p></div><div class="bg-blush-light/60 hover:bg-blush-light border border-line rounded-md transition-colors duration-state-change p-lg flex flex-col gap-sm"><span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-plum">Phase 02</span><h3 class="font-title text-title-md text-text">Core Page Design</h3><p class="font-body text-body-md text-muted">Redesigned all eight desktop marketing pages with consistent card density and clear CTAs.</p></div><div class="bg-blush-light/60 hover:bg-blush-light border border-line rounded-md transition-colors duration-state-change p-lg flex flex-col gap-sm"><span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-plum">Phase 03</span><h3 class="font-title text-title-md text-text">Auth &amp; Legal Flows</h3><p class="font-body text-body-md text-muted">Built matching sign-up, login, password reset, privacy policy, and terms screens.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 4. Five Screen Slots in Mockup Frames -->
+    <section class="w-full bg-blush-light border-b border-line py-section-mobile md:py-section-desktop px-md md:px-lg">
+      <div class="max-w-[1140px] mx-auto flex flex-col gap-xl">
+        <div class="max-w-[720px] mx-auto text-center flex flex-col gap-sm">
+          <span class="font-label text-label-md text-muted" data-design-text-token="label-md">UI Design &amp; Key Screens</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-text text-balance" data-design-text-token="headline-lg">Created Screens</h2>
+          <p class="font-body text-body-lg text-muted text-pretty" data-design-text-token="body-lg">
+            Five key screen slots presented in responsive browser mockup frames, framed to highlight layout hierarchy and UI craft.
+          </p>
+        </div>
+
+        <div id="cs-screens-grid" class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- 5. Outcome -->
+    <section class="w-full bg-white border-b border-line py-section-mobile md:py-section-desktop px-md md:px-lg">
+      <div class="max-w-[1140px] mx-auto flex flex-col gap-lg">
+        <div class="flex flex-col gap-sm max-w-[780px]">
+          <span class="font-label text-label-md text-plum" data-design-text-token="label-md">Outcome</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-text text-balance" data-design-text-token="headline-lg">Final Result</h2>
+          <p id="cs-outcome" class="font-body text-body-lg text-muted text-pretty" data-design-text-token="body-lg">Delivered a cohesive 14-screen desktop web and authentication package ready for engineering handoff.</p>
+        </div>
+        <ul id="cs-results-list" class="grid grid-cols-1 md:grid-cols-3 gap-md pt-sm border-t border-line"><li class="flex items-start gap-sm bg-blush-light border border-line rounded-md p-md"><svg class="i text-plum shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span class="font-body text-body-md text-text" data-design-text-token="body-md">14 cohesive desktop web and authentication screens delivered in Figma</span></li><li class="flex items-start gap-sm bg-blush-light border border-line rounded-md p-md"><svg class="i text-plum shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span class="font-body text-body-md text-text" data-design-text-token="body-md">Unified navigation across marketing, pricing, and onboarding routes</span></li><li class="flex items-start gap-sm bg-blush-light border border-line rounded-md p-md"><svg class="i text-plum shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span class="font-body text-body-md text-text" data-design-text-token="body-md">Accessible contrast and reusable component tokens ready for handoff</span></li></ul>
+      </div>
+    </section>
+
+    <!-- 6. Other Case Studies Section -->
+    <section id="cs-more-cases" class="w-full bg-white border-b border-line py-section-mobile md:py-section-desktop">
+      <div class="w-full max-w-[1440px] mx-auto flex flex-col gap-2xl">
+        <div class="max-w-[720px] mx-auto text-center flex flex-col gap-md px-md">
+          <span class="font-label text-label-md text-muted" data-design-text-token="label-md">Explore More</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-text text-balance" data-design-text-token="headline-lg">Other Case Studies</h2>
+          <p class="font-body text-body-lg text-muted text-pretty" data-design-text-token="body-lg">
+            Continue exploring client redesigns and end-to-end web builds.
+          </p>
+        </div>
+
+        <div id="cs-other-grid" class="w-full px-md md:px-lg grid grid-cols-1 md:grid-cols-3 gap-md items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- Global CTA Band -->
+    <section class="bg-blush-light border-b border-line py-section-mobile md:py-section-desktop px-md md:px-lg">
+      <div class="max-w-[720px] mx-auto text-center flex flex-col items-center gap-lg">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-text text-balance" data-design-text-token="headline-lg">Ready to collaborate?</h2>
+        <p class="font-body text-body-lg text-muted text-pretty" data-design-text-token="body-lg">
+          Share your project brief to discuss scope and timelines, or download my CV to review my background and availability.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-md">
+          <a href="cv.pdf" download data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[48px] px-xl rounded-full bg-white text-text border border-line font-label text-label-lg hover:border-accent hover:text-plum transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-plum">
+            <span data-design-text-token="label-lg">Download CV</span>
+          </a>
+          <a href="index.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[48px] px-xl rounded-full bg-plum text-on-plum font-label text-label-lg hover:bg-text transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-plum">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="bg-white border-t border-line pt-2xl pb-24 px-md md:px-lg">
+    <div class="max-w-[1140px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-2xl pb-2xl border-b border-line">
+      <div class="md:col-span-5 flex flex-col gap-sm">
+        <span class="font-headline text-title-lg text-text" data-design-text-token="title-lg">Iqra Ibrahim</span>
+        <span class="font-label text-label-md text-muted" data-design-text-token="label-md">UI/UX Designer</span>
+        <p class="font-body text-body-md text-muted max-w-sm" data-design-text-token="body-md">
+          Freelance UI/UX designer in Peshawar, Pakistan, crafting clear interfaces and AI-assisted design workflows.
+        </p>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col gap-sm">
+        <h3 class="font-label text-label-md text-text" data-design-text-token="label-md">Pages</h3>
+        <a href="index.html#top" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">Home</a>
+        <a href="index.html#about" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">About</a>
+        <a href="index.html#services" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">Services</a>
+        <a href="index.html#projects" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">Projects</a>
+        <a href="index.html#case-studies" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">Case studies</a>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col gap-sm">
+        <h3 class="font-label text-label-md text-text" data-design-text-token="label-md">Portfolio</h3>
+        <a href="https://www.linkedin.com/in/iqra-ux-designer/" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">LinkedIn</a>
+        <a href="https://dribbble.com/iqra-x04" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">Dribbble</a>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col gap-sm">
+        <h3 class="font-label text-label-md text-text" data-design-text-token="label-md">Contact</h3>
+        <a href="mailto:Itsiqrax12@gmail.com" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">Itsiqrax12@gmail.com</a>
+        <a href="https://wa.me/923249115820" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-muted hover:text-plum transition-colors duration-state-change">+923249115820</a>
+      </div>
+    </div>
+
+    <div class="max-w-[1140px] mx-auto pt-lg flex flex-wrap items-center justify-between gap-md">
+      <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">© 2026 Iqra Ibrahim. All rights reserved.</p>
+      <a href="https://wa.me/923249115820" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded-full bg-blush-light border border-line font-label text-label-md text-text hover:border-accent hover:text-plum transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-plum">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Chat on WhatsApp</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/923249115820" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-plum text-on-plum flex items-center justify-center hover:bg-text transition-colors duration-state-change border border-line focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-2">
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      <path d="M9.5 8.8c.2-.4.5-.4.8-.4h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.6l-.5.5c-.1.1-.1.3 0 .5.4.8 1 1.4 1.8 1.8.2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3-.1.6-.4.8-.6.4-1.5.5-2.6 0-1.4-.6-2.7-1.9-3.3-3.3-.5-1.1-.4-2 0-2.6z" fill="currentColor" stroke="none"></path>
+    </svg>
+  </a>
+
+  <script data-stitch-original-script="9dd7573f60569cc5===../../images/buildora_themed_mockup.jpg|||b42d007979db2940===../../images/buildora_home_zoom.jpg|||00a0364e249562a3===assets/buildora/design-system.jpg|||5bf0f7dcf285586c===../../images/buildora_features_zoom.jpg|||8fd8703af8d4232d===../../images/buildora_pricing_zoom.jpg|||b473e3b2c5d37818===assets/buildora/auth-signup.jpg|||ab0bf0f38db0ce34===../../images/basketball_themed_mockup.jpg|||ab0bf0f38db0ce34===../../images/basketball_themed_mockup.jpg|||95646d9f57fe6ca8===../../images/bb_before.jpg|||51318b015bb126d8===assets/bb_schedule.png|||6c2a1b8ab58c7842===assets/bb_standings.png|||319078df520a5012===../../images/bb_athlete_profile_screen.jpg|||c4229e3406b02e3f===../../images/astral_themed_mockup.jpg|||5c6fbebad8a6358c===../../images/astral_after_desktop_hq.jpg|||d63bc1190c2d78d5===../../images/astral_before_hq.jpg|||5cfbd18e85b048e8===../../images/astral_after_desktop_full.jpg|||f7aaf9f6e2e1f63f===../../images/astral_after_projects_hq.jpg|||db39c1c510612d92===../../images/astral_after_mobile_hq.jpg|||a411e0722ce5c953===../../images/skillnest_themed_mockup.jpg|||460fde873e082a32===../../images/skillnest_mockup_zoom.jpg|||00b46e9e3c16d04e===../../images/skillnest_courses_zoom.jpg|||b6c872a3e8761cb2===../../images/skillnest_instructor_zoom.jpg|||293814747cdf589e===../../images/skillnest_pricing_zoom.jpg|||41a79a7aa1685222===assets/skillnest/team.jpg|||a65268b473c350f4===../../images/game_host_mockup.jpg|||a65268b473c350f4===../../images/game_host_mockup.jpg|||1d8abd0eea62cb00===assets/game/home.jpg|||c655f2210291f2ea===assets/game/about.jpg|||6988449968647c36===assets/game/cs2-hosting.jpg|||739dbf0969b8eb58===assets/game/control-panel.jpg|||0a4e5ee0ed2a6248===assets/mobile_apps_showcase.jpg|||861158a59dc8d2e2===assets/finance_frame.png|||0deb72656bd20efa===assets/finance_light.png|||20d7a236ccfbc031===assets/concept_ai_chat.png|||60106eecdc1db1b0===assets/concept_fruit_ordering.png|||1d5d87e184c056dd===assets/concept_social_dares.png|||14a18a50a87b9a62===../../images/smoothie_mockup.jpg|||2da2727ce306780e===assets/smoothie_1.png|||63805e8d2d24afd5===assets/smoothie_2.png|||ce7d596f34a53069===assets/smoothie_3.png|||5567e581abebda1c===assets/smoothie_4.png|||77f33dac0bd85223===assets/smoothie_all_themes.png">
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var menuPanel = document.getElementById('mobile-nav-panel');
+      if (menuBtn && menuPanel) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = !menuPanel.hasAttribute('hidden');
+          if (isOpen) { menuPanel.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+          else { menuPanel.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
+        });
+      }
+
+      var DATA = {
+        buildora: {
+          category: 'Redesign \u00b7 Web',
+          title: 'Buildora Construction Website',
+          subtitle: 'A full-site SaaS redesign unifying product discovery, pricing clarity, and onboarding flows into one cohesive desktop experience.',
+          tags: ['Construction', 'SaaS', 'Web', 'Full site'],
+          heroImg: 'https://lh3.googleusercontent.com/aida/ALJJyrDuhwbmXnl1U8L7-tqY8t6IQSiVWvsUIus75EBMPn_FsvMsYlq_Jdji31xbyfwl1UI6Nrp8E3qQGu61dVhGv3qDtKL4Rc42FYaqAAoh9jg1SM2j3OElqUDvo7p9nNjyFsR3vsJ7YjZNiryH_Bp0eORVrJh37itcd2civJhuFMwfDadMjF5_jkIfUgmrU-4dvLfAi9TXN7IiMO6Np6ZSS3cog8JltC3dNECOUM-A8ycfJgh6WRDTABDLVP_Q3Z12y0pm',
+          overview: 'A complete marketing site for construction management software, designed across desktop, tablet, and mobile, with the sign-up flow and legal pages.',
+          bullets: [
+            ['Full site scope', 'Eight core desktop pages structured for clear product discovery.'],
+            ['Sign-up flow', 'Complete onboarding screens from registration to check-email confirmation.'],
+            ['Legal pages', 'Dedicated privacy policy and terms views matching the core UI system.']
+          ],
+          problem: 'The previous site lacked a unified layout across marketing, pricing, and account creation flows, making product evaluation and onboarding feel fragmented.',
+          solution: 'Unified every marketing, pricing, and onboarding route under one predictable component system so teams can evaluate features and sign up without friction.',
+          role: 'UI/UX Designer — Full-site architecture, Figma component system, and auth/legal flow design.',
+          process: [
+            ['Audit & Sitemap', 'Grouped marketing, solutions, pricing, and auth routes into a predictable navigation structure.'],
+            ['Core Page Design', 'Redesigned all eight desktop marketing pages with consistent card density and clear CTAs.'],
+            ['Auth & Legal Flows', 'Built matching sign-up, login, password reset, privacy policy, and terms screens.']
+          ],
+          gallery: [
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBU5FWbkTt0pUx5kra9kcI93yrMPB28xpVCL_w3jOOTLN19UEUzOlwzX9i0JPFIXNV1GSEhhJipfL-vE_XQqb3NsPycc9u1IkziwAhvKITSygrzAHcpFi44OOdZIzd1gksGZ1yEWggUav-QxZh_cktd_TENk5DQNB-ZrRNxWday5TrhLjNAHA_rLzJH6kGdT-MOIAcDvx9rlS_NvaegZ6Rxq2eYxrl42T-v3QVNgVu1qkwIriiZ6lrNXCunoQ0', caption: 'Home', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBSrX3FEipM0ricO_wurdST9WS3gWWZUCGG9KlcPnmmRR3XOErlin8u9FtmDwF6Zz2nPXI9jBBjXJRDOxHDOy7wiko2r6BJRaJjBpna8iMdnKtK8OPIV-X4mUgtavGsgfXu2Uy8nDDtXb0HwyhuWhqejz5I2vb5ZRNAJFfQL5yzps-C_lzzHaymlwSiRUjbNHuif9aiwtabvOJu_f1uPSEDeMOA0ukwxP_wh3VggreiOvzhUntWpOg', caption: 'Design System' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBk3gHHKcmquxf3Vxi5n-ic7hQ-LU1RqgdX6HND7umR2ZdZvKeycP2A0B-UjYucUfgIr8FfZ4e18emcUf8cDAsd9pzlDqHlQcDL8eaZnzIdrspK-Zz_fBiTu8a1vmxBZj6RHeXzcEb1x-KD__95ep8C-aFx9ZYIspASjbrJBNvc5hMb_7zwajEClmXMpJEmdgqMFfcxnPFxlMyZVwpCUzeJQoUNojpzAFNdiI9lkjZa6_oYVHw4WrkTwJOoNyYxvfc', caption: 'Features & Command Center', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCVxeWV7-tfLIhP4YpPNXZ7YAAjvBYWc2Rwp8k_S9kbTj2jCW7Vv_YpbYMuc_vDKktsaCo_gUvKQlNyISkMESygVz2vs1Otbbk1KunsoqumXS1dfJqVs7sgZkKU59WmmVQn879Ekd0tfhtEf9BOEN1W1r2P3MPJSuS9xONgN7edMjY2UxWz5PuL_sfG526VUnq1NNGnEofy63_jThdQcNVyaU5N5LNRh0qZAZC9fngjmR7SgW9PkyR041Q', caption: 'Pricing', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAonJNeUkiQjW1rrplnqWWUh2i-JI-4bTG99evEjxebCvUb5KpuPzyokJ0r2jaDhjJaDX6PHw8-tBcboK7gD6ckZdDEQ0CFLfbWjdbJcGUYiJufuuH9bbMQ8RyGdEOvw1qeepQzks56WrjxyGlefWfmTXH6kVPmyS8k2NqmdfclV07iKqNMN_dKQt7Du5t-EVRn_ZaCGN80KWO0L0BrQHUgEJ4Xq2A68aXTto1YWlGkta-dj55F', caption: 'Sign up' }
+          ],
+          outcome: 'Delivered a cohesive 14-screen desktop web and authentication package ready for engineering handoff.',
+          prev: { key: 'mobile', name: 'Mobile App UI Mockups' },
+          next: { key: 'basketball', name: 'Basketball UHR Redesign Project' }
+        },
+        basketball: {
+          category: 'Redesign \u00b7 Web',
+          title: 'Basketball UHR Redesign Project',
+          subtitle: 'Transforming crowded league schedules and standings tables into a high-contrast, scannable game-day web interface.',
+          tags: ['Sports Web', 'Before & After', 'UI System'],
+          heroImg: 'https://lh3.googleusercontent.com/aida/ALJJyrAjwzujhuIBzVYwkSzaOB_gnoUXNqx0hi2W_RfJ9TlHwO0kPgjIhYXFh8D_Iqt_6xLYNLpeS90Fx8DEPB-AzGSttDB9tSr1KFIRGy6pDr864IUzA0-74J1yz4N-5RMreHGGyDCUoQq1YhQ-_8HEW7lE9eN0W4T_UGafIsUhk7RTgzg13iDnpGX66zzVWvMVJ5vCtIfAFJgAG7g9OMD-orbaXUaPfVEgoql_YI4DxCaGWUaPxzBEegL3wfi86NCR3bHnnQY',
+          overview: 'A website redesign focused on simpler navigation, clearer information hierarchy, and a consistent UI system.',
+          bullets: [
+            ['Simplified navigation', 'Reduced top-level clutter so fans find fixtures and standings immediately.'],
+            ['Clearer hierarchy', 'Structured scorecards and tabular stats with legible spacing.'],
+            ['Consistent UI system', 'Unified typography, card borders, and contrast across views.']
+          ],
+          problem: 'The original layout packed dense tables, mismatched fonts, and competing sidebar links into one view, slowing down game-day scanning.',
+          solution: 'Rebuilt the league hub around scannable tabular numerals, clear fixture cards, and simplified top-level navigation for instant score checks.',
+          role: 'UI/UX Designer — Information hierarchy cleanup, before/after redesign, and Figma component specs.',
+          process: [
+            ['Before Audit', 'Identified visual clutter, weak table alignment, and competing navigation links.'],
+            ['Layout Restructuring', 'Rebuilt fixture lists and standings tables with clear column rhythm and spacing.'],
+            ['UI System Polish', 'Applied consistent card containers, tabular numerals, and contrast checks.']
+          ],
+          gallery: [
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAjwzujhuIBzVYwkSzaOB_gnoUXNqx0hi2W_RfJ9TlHwO0kPgjIhYXFh8D_Iqt_6xLYNLpeS90Fx8DEPB-AzGSttDB9tSr1KFIRGy6pDr864IUzA0-74J1yz4N-5RMreHGGyDCUoQq1YhQ-_8HEW7lE9eN0W4T_UGafIsUhk7RTgzg13iDnpGX66zzVWvMVJ5vCtIfAFJgAG7g9OMD-orbaXUaPfVEgoql_YI4DxCaGWUaPxzBEegL3wfi86NCR3bHnnQY', caption: 'After — Desktop & Mobile Hub', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDCCCLgK8tqu8OLUoLFpII9qhCQAbrBrHe4YKrPzXUBANnElYoaPXXimNJ40QddK7lNP_xWW1snR8z6hQEr8N82jsso-wgmpitqIeMc7b_jHMlniyEiYG6f1s-_udVlq01yogTJmTl2bIetqeSximW4IBdrtYFC_QAvs7fS3oK2sdYtpM--I_ajEwOqarMlgQELeua5Tn2PB3frNGaWo5RqePLIpajr6mYGS1vMyd2Znfp0lg', caption: 'Before — Legacy Recreation League' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDga9gsNuQoEfd1qi-gj2I92SScbEImihwntAt1ZZibf89e4OlDp78rNjrKU0Cw3EQ4h6i6OjhZmP2JO-HGuRrDcxK02yMnMwFA0H_Bx6rIjfakur1hmP1_-GA8YkuWM0y-X7XydkpuNaIH_S3BC9bgDSPuIZEibVsuvJc8AGkXZegrbYGRdkBAdJl3HiD_o2GNAjS0nZdMA0HprVQ9EWCDQhPD1VTuSrERcvkyVu7wxnQFAbTF', caption: 'After — Upcoming Matches & Results' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAUg-kLN45M4Dzb4oJb_IsvyCGo59idp6Znmrvic6mbt3I24VntNC3s3dfAao8HEe70Ub9AfqODqSYIheRXlxfBGi4C_vqeypmRE9qef7TKXGptitAGmGJsnpu9ehX6jx0dcSdTwaSFl4RJpO7nuZiei49M0NU2SURVW8-CD8uTmYRkWfL2LKtF9-ely0LOAoAXDhX3oxkedFcM-nIk4QJF5GcA6pPzrmbFys48XKh5EYUk-dAY', caption: 'After — Scannable League Standings' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDgCFf4Bd2sORfZmXOZQ5SWnFL5CpKBAPFoFFYpioBv8q7c6eVJJP-a0fGMErQaVtmhDJaPzQWh6CeiONoPmunlfw_H4Inq5h4ydEfvSwOfmFNEZhcu9_9LbSQivG2qFmTpuVOoe4-E2Gb7BYsT09YIwHlgmYdgw4tssB437Mc3C5TkSrfdnBF_8omvkh4vuamk4xGRK1xA8idN-D_389RLwc6pALJEfK7Ob3xk9PEtkRGwHtvBcyDCji2wCc5xPCzqUMLN', caption: 'After — Mobile Player Profile', fit: 'center' }
+          ],
+          outcome: 'Replaced the crowded legacy layout with a structured, high-contrast web interface that surfaces schedules and standings cleanly.',
+          prev: { key: 'buildora', name: 'Buildora Construction Website' },
+          next: { key: 'astral', name: 'Astral Construction Homepage' }
+        },
+        astral: {
+          category: 'Homepage redesign \u00b7 Web',
+          title: 'Astral Construction Homepage',
+          subtitle: 'A responsive homepage redesign bringing clear service framing and inquiry pathways above the fold.',
+          tags: ['Homepage Redesign', 'Responsive Web', 'After State'],
+          heroImg: 'https://lh3.googleusercontent.com/aida/ALJJyrD3lC8PKe-yVsdAMAW-AlkK04IdshdddT064e2gLrEUvMzCAyTSPT2W8gEwXE_Oz-X303WKfiR0iyLx4xmg5t1xx7gdGb1rhsBmtTo1OztV3zwRUqJTWvYdXORkkpfspw2872eO3auE95Uy6-n82CB8IClkZ_gzCY13NGzn2apzsOj0giB2VCEa1nIwfYhWMYHznvjj02snB0w97ZebDRq2xkKFG2mSMBInu1HaxPMHXin4m-hGeiuKONQehEOM',
+          overview: 'A homepage redesign for a construction company, built to be clear and responsive across desktop and mobile.',
+          bullets: [
+            ['Homepage complete', 'The redesigned homepage is finished and verified across desktop and mobile.'],
+            ['Clear service framing', 'Organized project capabilities and inquiry actions above the fold.'],
+            ['Before & After clarity', 'Replaced cramped legacy text blocks with high-contrast project cards and trust badges.']
+          ],
+          problem: 'The previous homepage had cramped text blocks and low visual hierarchy, making it hard for prospective clients to scan services and request a quote.',
+          solution: 'Restructured the landing experience with a focused hero value proposition, scannable service cards, and clear quote inquiry actions.',
+          role: 'UI/UX Designer — Responsive homepage redesign and ongoing multi-page system.',
+          process: [
+            ['Homepage Audit', 'Reviewed content density and simplified the hero value proposition.'],
+            ['Responsive Grid', 'Built a clean section rhythm that adapts smoothly from desktop to mobile.'],
+            ['Visual Verification', 'Refined project photography, client trust badges, and quote CTA contrast.']
+          ],
+          gallery: [
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCX5HY2ZmzzisyXP88DsXpY8ayfBOgAIIjBkgNIaZc5hVfnZLLOkGgE7FhVkf3hCeiTwKp8E7wsVU21pU7Faqz9L9po9V1KPv2BrAfkH8l-2ImbtGcnsdCwMy07Iqfhdw2zhMn0pdxbJ3z1IKHZFyrYWSi3Irc6mdsyhERFVxMBuK4jBoeApRZTc6a8NeINGkIK7MBSZ1C0qZxgrG6ddCRu6_7uueHOSHP--wlL3oN8nAjN1GUQKKqPhma_Dj1GUX_idw', caption: 'After — Desktop Mockup', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrD22C4zeB3J3yStmDlYWphf3EElv_5Qxe6gaEcqVbsmKkXLpsonHK45rJ1KxiXgc_X8poTI8fXFtbD390BS-ZlIXmzBpE1eAvP-XC0NtzJNIYoQIqHtgyG9V7bNTcX7ay4OZJ1LEZJIleL2UIBGXf65hQIJBtNysE29rBs4hUPWDod5Z1vDuC8U0BxuQy7XBng9r8KhQ2AaEk59vQzJN-5wPhbQFhp8S_taQ2s2EH_HwtmJyx-SeO832CQ', caption: 'Before — Legacy Homepage' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDbEGiLlSfk9Cpfdio4ccp7wiM9M8WCmFNkEo9qHTtyj6i_We2c-PbltrZ-j5TDdtDQjT4xAxqHriS8XOztOBHUEWCQWFfOIZXXLpIq7n7PH0ewpeB0-S633iRInegvOUaNabX7PcFt3WQArol2ZexoUr7HANCromFvwDtmPtcwsQ-p38SoBxfze0DSXS-kf8JZagn0zAiLPTOgnrI7oPamJdphD5EFMKziylgxHmlXqwItslm0_bb92NYqrSva71H4_aAY', caption: 'After — Full Desktop Layout' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC9t8VU9840moBaYJr6G7uYeFAGyVMDgv8F3UleOJU13b3nNlD28KxmvLGFHlKHftNWvrs-IyoArGx6Vkm-KMxEjlueZBK6St4fG__dI_6dQ8FeeJKtrNzr3jJotLmhc7GJmYXUj_cgnAZBSmUruWUM8VGA4x89HGdrdVpU3fRzt3F9TMZcfmOuPU4AP-rHQ7hsLtkrquUU0fbF2OyxUx5eohs8W-a8MJnKSEZ2M-8Ab_i81PTajkVZk5rndqzw2TLZYCY', caption: 'After — Featured Projects Grid', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrClLNmOilEELzlt4AqptUXxUl38EArew7zhOIZ2BorzCUySwSEOnndD1Scnba7g0-hZ7tU4K8mJAH9dmSz-NMzrRNxgrdqdSmYgmXVTXwuhPcw1RhHz7369CFICipUDdlHgXHi99JSJtkiQSs8e250iqc4a7dq8WfHlgXyKZik8PArb00YMYYidsd7eQvz0uc_H05z64wwRm0VK20fIxuFSRgTEY-Q4qO1DnPiJQpCFXtYLEWDoO7A4kye0KgsNpkQ', caption: 'After — Responsive Mobile View', fit: 'center' }
+          ],
+          outcome: 'The homepage is complete and responsive, establishing the visual system across desktop and mobile.',
+          prev: { key: 'basketball', name: 'Basketball UHR Redesign Project' },
+          next: { key: 'skillnest', name: 'Skill Nest Learning Platform' }
+        },
+        skillnest: {
+          category: 'Web design',
+          title: 'Skill Nest Learning Platform',
+          subtitle: 'Multi-page EdTech web experience tailored for learner course discovery, instructor onboarding, and team plans.',
+          tags: ['EdTech', 'Web Design', 'Multi-Page'],
+          heroImg: 'https://lh3.googleusercontent.com/aida/ALJJyrCZimjuExWDM435_WJoaZzsdFw77UGzUyMu-sneXQluEWvqbhBTaluiezPIV1nVCZEr5E61qSH4jT-qfDLzArSCV1nsptHZ-Xt0R6G5Ttr7vpTSElWGLTr5G8XibUsdsB55V2B87LlFWri5Zmu89U-yrdo8nUd6U0coihtjl_daTvUq9XhtVml__uWT18BpVUwj8tsVBTWkDkSlOA0ZuSFj_WiPh1Hv-mfwiTW8taWjR0uSf9eu68u1nZv_SGA_9QMw',
+          overview: 'A learning platform website covering the home page, courses, instructor sign-up, pricing, and team pages.',
+          bullets: [
+            ['Course discovery', 'Filterable course catalog with clear skill tags and duration cues.'],
+            ['Instructor sign-up', 'Dedicated onboarding page explaining creator tools and payouts.'],
+            ['Pricing and teams', 'Separate comparison views for individual learners and team accounts.']
+          ],
+          problem: 'Learners, instructors, and team buyers needed distinct journeys without feeling lost in a single generic marketing page.',
+          solution: 'Created dedicated, scannable flows for course browsing, creator onboarding, and individual vs. team pricing comparison.',
+          role: 'UI/UX Designer — Multi-page web architecture and card component library.',
+          process: [
+            ['Audience Mapping', 'Separated learner discovery, instructor sign-up, and team plan flows.'],
+            ['Catalog & Cards', 'Designed scannable course cards with clear metadata and hierarchy.'],
+            ['Pricing & Teams', 'Structured individual and team plan pages for fast comparison.']
+          ],
+          gallery: [
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCyhq_BHZByTfEWZU1r_gneJpzvLhwWii5NNF2KR4FKYQqUNhpuo09OtVCerqfZuRSem6v_7aLtj1d1vKk9lLVHIvzSaopaZhQofZjuZv9MI4b79n_iY3JW511e7Cq5CZ_oqliPzVlEHxt-ari7v8YfV2ga9Up9XtpCNdobj0e8tD00GRy5gm1ke_iOqud5t3oeAp6uKRUiTjo7z61_1sasMdicB_XfIQUo6RwB1yHx54BdbCCWvX09YPmaOBMYWg', caption: 'Home', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCBAtl9dLdp9V23NAyBWX93QPysX16vGW_AIFIJ3GjGfBfO6UUZBrYsxwrZAvyfWmPEwyESNlr1lDq7E4__VmwCtsB9hepY9YkcdKCRrjImC5_D-vAvaJ9iYviM2DAw28bvrm9Wgpf4G1dCLzkLq7Z_mi-jTMQ5f43TfgCuUAfc4GUQkkqkfGXgzvcPBYhoqp585H-v9WTWr1vvPnqZJrw_gFOyZRzUYcGcJXieAkkRSMcbSP56n8V9-l5G5PHugChz', caption: 'Courses', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAr9sb_clmjW4J_YLPtkn2heU2O8syp8xVS3octt_d2Cr2Cn3kOL9QhQuZ6zQN0XDi35yNwWcswXSSZgE1y7F9ycEfvh6ZHtmHj4xir_ZPLWWvXTbkyHP4cKO05Tu3aCBRdRLHC5Gz_zqrPAfDIskjrZqeYLC1OYM9ZI0CDOIAmMew6Y0jIN1jEulhF0mBX1m3Lg6qVjHbQ7SOg5AXolZzxVt7Ap9TVTwwx5XIwmoUMYPeGeLeh51eltxH2rDySn4tEAdgl', caption: 'Instructor', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDYajOiGNKd-HZIUJxlSYs4ni62NCBQbkoA3KuwUiYVbpc5bziw3_Ic-Q2BaCRjrXMWjUaJBaquXY_JOHVQG9Gw6ZeEKg5NLf75DTzQco3xVC7kmzKAbwzvpfrUFIa4KTvxQJNs_x5fVx_AyBLujueoHRhmTaVVRP4f5OCj_SLXVSJLAUiWcOjlu1JRD3_ouwia0hAOBqcWYOpRx5MLPoZwkKeXyQCfuBxTWZjm4DMNMWrP1sVRnFU4zCN2EAywn7dB', caption: 'Pricing', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBfKuU--g0aKSyUlw5GbAopg7LAXNkkV9P4GVbJjodMjYiseBTWWD5G5oGYW8gRutiA8wifEMpXKpzKTTGdiYrpRpc1Um7I8RMNjh1nG6yuO5SFkj5f6ZQNPnJsXDxlD6Qp4dtI73EeGd2K4nY--h4mq8enUdHBwy6PO_priJ52lUW-Ci0bzNpbcKV0t9hj-WWj_nmmv1xuRqS55RJexZs6COcVtR-JAJEaXUzVSw', caption: 'For teams' }
+          ],
+          outcome: 'Delivered five cohesive web pages supporting course discovery, instructor onboarding, and team plan evaluation.',
+          prev: { key: 'astral', name: 'Astral Construction Homepage' },
+          next: { key: 'game', name: 'Game Server Hosting Website' }
+        },
+        game: {
+          category: 'Design from scratch \u00b7 Web',
+          title: 'Game Server Hosting Website',
+          subtitle: 'Built from a blank slate to surface low-latency trust signals, instant plan selection, and server control clarity.',
+          tags: ['Design from Scratch', 'Web Design', 'Hosting'],
+          heroImg: 'https://lh3.googleusercontent.com/aida/ALJJyrBjqHPrDM792IR0nx-7PZHcuKzXO4YEBFJh2Q6U_smWHX6cAR3yIVejb3rnGq_H7bPk5FSGZjOMlrIucZQ5j1rMiK3_Hn9JIt4F2YxUkDI5QLPbnUcGsniZWky6iZO9m9zgEH_hrJ4C9kJk8oGSkHeccEYwIoUYrJGuo4JMFgAs4It_dR2zGZC4dsh7ZPz86DK99iSpkXM4zz49_QrcctbUx5HmhSsnyC7xJTPV731YtxZZB9lIpFyi9gY',
+          overview: 'A website designed from scratch for an online game server hosting service, focused on quick setup, performance, and control.',
+          bullets: [
+            ['Bold hero with a clear call to action', 'Immediate value proposition paired with a primary server launch button.'],
+            ['Trust signals near the top', 'Uptime, low-latency regions, and support badges placed above the fold.'],
+            ['Control panel section', 'Visual preview of one-click mod management and server console tools.']
+          ],
+          problem: 'Starting from a blank slate, the brand needed a structured web presence that builds trust with gamers quickly and explains server controls without jargon.',
+          solution: 'Designed a high-clarity landing page pairing above-the-fold uptime signals with an intuitive control panel showcase and fast plan selection.',
+          role: 'UI/UX Designer — Concept, layout architecture, and full visual design from scratch.',
+          process: [
+            ['Structure from Scratch', 'Defined the page flow from hero and trust bar to control panel and plans.'],
+            ['Hero & Trust Signals', 'Paired a bold headline and primary CTA with clear uptime and latency cues.'],
+            ['Control Panel Showcase', 'Designed a clean preview section highlighting server management features.']
+          ],
+          gallery: [
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBjqHPrDM792IR0nx-7PZHcuKzXO4YEBFJh2Q6U_smWHX6cAR3yIVejb3rnGq_H7bPk5FSGZjOMlrIucZQ5j1rMiK3_Hn9JIt4F2YxUkDI5QLPbnUcGsniZWky6iZO9m9zgEH_hrJ4C9kJk8oGSkHeccEYwIoUYrJGuo4JMFgAs4It_dR2zGZC4dsh7ZPz86DK99iSpkXM4zz49_QrcctbUx5HmhSsnyC7xJTPV731YtxZZB9lIpFyi9gY', caption: 'Hero — Game Host Bros', fit: 'center' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDr6PE1XUjBu-TX7NrTl6RFqbdQ0OwMqJBEaq4s5FUvutUOZSzQcixxXCggmu9qAW2JUKYUHvPs3cXJzlLCHc7XC0XrzcZyEuO9jpkOcoiVdQCYINslbcN2VHil7NQTi9AYqUGREh8uJAGll1eQGRB3pePZotehcO9HvlolUcDPbWMhKtZsfdWAEC5-PYTwkxj0VJJnRXKDlnNuxC2hd2OQ-ZuzVI7q-qDMK9zqOzk', caption: 'Home Page — Full Layout' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAYxbYfTEGDX-1vZLcuo2kIfoQNjVNV33AjxwwhGnozGJcISJugCD6k2xivlzf2pRZuKRLqYY2kaoheLd619YbCXkF-stnZLxnonI1wN1laFyLKRzK2X032BZQvs_rUh1vcx6OXnv0sHLDqWZITioAzceAfZdVsKqp4r1H4w521CqlUW0Zacz98YCQceCMSfRdoOycT2Mu5Vb_xuyIjxB3JMSGmJT-B9uO23Vvhv2XI', caption: 'About Us — Team & Mission' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDUbHL7Q_v9GLc4g1hu9rRHwycBCP7x6QDK2WZClrJlM4GwJPXmAT7IBFK5NSASaFAhuszBvwtvAraljcTGbUjo5k6XjwD8La8LceUEW70X9prSU7IiI4NYso8zjCXhrBtEMXvWL8M7m5c-buwbTckthq66HcrFtb53oveyxkKvjMOiUbKm2goD24Xjs_NMsaquANzW0aYSpMED8Yy64ocMbt7kjZzqwiJOiDxas2CKpcKpH_BF', caption: 'Counter-Strike 2 Hosting' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBKVw6WdSmoILTlj5BnK9YyYeov_cxfzlU80Pv-V4rQT0APAoG_EWpusLWwhqxYwCePSAPz12o9TkqdNEgiuMQamniJ5fwpOwk1eZVlw-JRinXVL-ALLGfj-KRBWexcY1vfDaWQTO1dMDsAZd7Hu_N7RyChAcHELIjmAw1s7GWhFxLz5ZMS3DDO945ORs3vnPCB2Lwnfgdrj39PWKSu57X7gHYT4jVLT900wcsou8MzvFA2CyBjlvPN', caption: 'Control Panel & Server Setup' }
+          ],
+          outcome: 'Delivered a complete design-from-scratch web concept ready for front-end implementation.',
+          prev: { key: 'skillnest', name: 'Skill Nest Learning Platform' },
+          next: { key: 'mobile', name: 'Mobile App UI Mockups' }
+        },
+        mobile: {
+          category: 'Mobile App Design \u00b7 UI Mockups',
+          title: 'Mobile App UI Mockups',
+          subtitle: 'A curated showcase of high-fidelity mobile app interfaces spanning fintech, AI food assistance, fresh ordering, and social challenges.',
+          tags: ['Mobile Apps', 'iOS UI', 'Dark & Light Mode'],
+          heroImg: 'https://lh3.googleusercontent.com/aida/ALJJyrD2R4RWITjXOZRMpRmtIs5iwOPc8SdnixzE0N076IdRbpiB1dERavXTeeWTw_sqVBCeyAjrhfx0SjMoHekzw_x_izsszbF2YnGImeEKyAYYftLVfOmOFgOUVihB9pF9tmmhXkP8hldyamDydk3fVSPnfNHrklX98uPXp37pxS6rFBUpFW-5w4ZuQYY8usNuxfCOo-jHonY4uLc8CY991li0znD-sZgkDT_ReEZqzDHRs07hMULD2njTab4QnFJghg',
+          overview: 'Five complete mobile app screen sets designed with crisp phone framing, clear visual hierarchy, and focused single-hand task flows.',
+          bullets: [
+            ['Dual-theme Fintech', 'Dark and light mode banking flows for balance checking, analytics, and transfers.'],
+            ['AI & Commerce flows', 'Conversational food label assistant and one-tap fresh fruit ordering screens.'],
+            ['Social engagement', 'High-contrast creator feed, challenge cards, and streamlined sign-in flows.']
+          ],
+          problem: 'Mobile users abandon apps when dense financial charts, cluttered menus, or multi-step sign-ins slow down everyday actions.',
+          solution: 'Crafted clean, thumb-friendly mobile layouts with clear card hierarchy, high-contrast CTAs, and consistent spacing across all five app concepts.',
+          role: 'UI/UX Designer — End-to-end mobile interface design, component styling, and phone presentation.',
+          process: [
+            ['Flow Mapping', 'Isolated the three highest-frequency screens per app concept for immediate clarity.'],
+            ['Visual System', 'Paired distinct brand palettes with consistent iOS spacing and readable typography.'],
+            ['Device Framing', 'Presented every three-screen flow inside crisp, high-resolution phone mockups.']
+          ],
+          gallery: [
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAHkKblkUg9bqUaRHC4kS9spnKyHI_dGTIB4tB4d2du7ZxadtZK5A9kfEa-HeC_z_XwZBYcxjMk-pzKSZcK0nNbU5UjK047-Qk4h56rz4ylBiTAkNpPFMLUKW2B-Hodc-XmCdZQJhGSIZ3JsFkCvFvaHanXyDXrEI3vOFf-sc65X_-xiJilyYlDrEGwEzfiY3MX_j1TcydY0kvL4ImBeVhKLc0mtu07o7BJ2sPZxNMb4cjNMMiQ8-Y', caption: 'Finance App — Dark Mode' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDT6ghNEV7CcmAKGO0_Frz0MSOMlQD_xLEzfsjuDrcybKBCagCnCa7dd1FHOE7-27tfaEaSj6jWfWWbayE0klbT4qu7LIHgqtP71MOfLVG94ocZWc44x_7Urcdjl5LnjN88wu93Ihf3jj2HVNMJqejZV8Vp2kJNLiM4GfWh0lhUXbFhA73ZwWPtEkxc-leJKwiUUxW0bTB634-c8CG0p_Kd74wJZ3g0E60puN66f_IZxEg8i0OPpldF', caption: 'Finance App — Light Mode' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDV2Z2XHu1KmglWJWoYOFWMqrv1yjdLVu-a8pYu_-SFT-z1JbO-yJKmFxL8g_FjKlljQeyMGrxOWogDduO6S8M7XQEfGs9ei4mSPRI3qinP9CBG6VlpwVG4IT-1UG7_qVA5V2PfmwBMZHPR52OV39ic-1T5aaJqDCsAlc0AWe-d8IZ4-8eNEibv-1iKTiSOLqGpXcuJRF4y7PadLuwkishULCOn65SgItQefznEoeaMNdVwmRVWaTuHrtc', caption: 'AI Food Label Assistant' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDKYlTtarv1nmnkcjq2qcXWraKK_QmiYNDZnedUFwFtUMuLNbThELdElvpKzcNeXjiOfADdPjQu5Sp86k0GmhBRePof05uR3WRv23Y2llfRJWw1NYut11RHMVq5zPba2GspWhiuZ4zRxCoun6ZJ_hY5fHAuRzkwA1xznaa6gJSrJHNubyjOKoF4U_V3_-uf5AuT09wYklg9_inOcgMgjVNG7m7sQoLNwQLXMV1QEu7HCOAQnmCXSliFb4xO5w3W690P', caption: 'Fresh Fruits Ordering App' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBsqB9SIxaoH3b8_R60YVrhoa-2689ZsM8-VUvWMsjfeF5j3-TGVSgWih8tKilCAtQQ9s2d83j9dULeCgsyzlt2PblchPksUUQPEXzPl44N2RfIhUkkwyrXxFfygwpvw6O_NdNu8pQ6_tCyR2Wat88_H6s6lgD7B0R9ERoKB-htb7kzlHSviVgFtYaEYubWYoUP3SM9UARpGCvFtoe9ACJrmnPXYiSFuEtV7w2D_cDjkZqwn9c6fADON8xOL0WAdw', caption: 'Social Dares & Creators App' }
+          ],
+          outcome: 'Delivered five high-fidelity mobile app mockup suites ready for interactive prototyping and engineering handoff.',
+          prev: { key: 'game', name: 'Game Server Hosting Website' },
+          next: { key: 'smoothie', name: 'Smoothie' }
+        },
+        smoothie: {
+          category: 'Website Concept \u00b7 Food & Beverage',
+          title: 'Smoothie',
+          subtitle: 'A vibrant, product-first beverage homepage exploring five fruit-inspired color themes around one cohesive editorial layout.',
+          tags: ['Web Concept', 'Color Themes', 'Product Hero'],
+          heroImg: 'https://lh3.googleusercontent.com/aida/ALJJyrBY75Zmbey-uoQjUIN9SYyWnIfYwVIgoPfr0A_X7hY7R0xWv9nvItbm1SWYadBdHxyeqtHvKKiu2Gf2_uGA4gGiwtJYXeCpBwoXV_-EcTJmopV_laYzfz37elkuDjgAPoe3b3DnAOCC3AxBCviIpE6GjBqeQZj8BTI3fi4WvHv-0X0VxmBk-wuKTzyGk4uEap1KAPsFKr6SKiJdHePIDzkwrNXJ47BCHg00CqHQASRTwiys5hPHR7vwhzA',
+          overview: 'A brand website for Smoothie explored across four distinct fruit palettes, keeping the smoothie bowl as the hero focal point.',
+          bullets: [
+            ['Theme-driven palette', 'Four fruit-inspired color systems tested on one unified grid structure.'],
+            ['Product-first hero', 'The smoothie bowl photography remains the primary visual anchor in every theme.'],
+            ['Focused navigation', 'Streamlined top links for Home, Specialties, About us, and Contact.']
+          ],
+          problem: 'Beverage brands with multiple seasonal flavors often struggle to showcase variety without breaking visual consistency or cluttering navigation.',
+          solution: 'Built a modular editorial layout where color tokens, typography, and hero bowl photography adapt seamlessly across four signature flavor themes.',
+          role: 'UI/UX Designer — Visual direction, multi-theme color system, and responsive hero layouts.',
+          process: [
+            ['Editorial Layout', 'Anchored the above-the-fold composition on a bold headline and centered product bowl.'],
+            ['Flavor Colorways', 'Developed four accessible fruit-inspired palettes for Mango, Berry, Strawberry, and Kiwi.'],
+            ['Theme Comparison', 'Verified visual balance and contrast across all four colorways side by side.']
+          ],
+          gallery: [
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAd6IbVqplMihdlDPTXsQxYv2fWJFF7bh-RcIqr1_--iapER02LgVHeQNlDgbKaOlg6Gn3KjkB13KJtTB2G0Y-ZCElRhDW3naKz97J-FQvZjoS8xQccXh8WtWMyqRcRoy1ZxDCPi3qUUc1VHdcqvrOUdATVr-eLa2561OE63d178VPzv88UOt4ik1x0jsGvqNwCRY4vOb-PcJbu_FHnmrr8gkT1aTEj3V0SeG5Jxzim2qWjKR8', caption: 'Mango — Golden Citrus Theme' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrBAVUqbUCM1YyznLHXEsDEE80ixNbsYnYra__V_bZArfgK-F91zmj73QfHcZLddfBkSSo7o5iFSIEXVihTY0jy-Q2bMGl4iNQyQIXmYKUxksnUokYJzpzQOJqwapGHeRKGAYFOcLYBnukjOgokAsqCzZY-wsWMbxjEKMwlnY_9jI73IKHTR4GjLXB1dWW8xpbXAm-8-cIdcCb6TI-pd1_h2B9jOXRee1NFzEii5LsSakbuxroQ', caption: 'Berry — Dark Acai & Lavender Theme' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrAUrtyhHMNTZYSOtdRTpgmuZoZqv5-M6LpSyhRKgAr_DIn9WlAoergrUFolqOJf7zNhD-NikVajHHCw6OkbGlweod-iuP46H28RAbzFJrfQd796aU0GZguZ-S8vTXrAgSI9tJSmgggN9gCHeOkMp9DCfa4UFxksBfkrKPhHtdUmzmd41F_De8IyUmzczKlDsig0wGIv1SCkpTMk8d116yJUEMenceiaK7ngFMq78d0f618_2w', caption: 'Strawberry — Warm Red Theme' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCIDmXyPLebnIT99pwJRn9MJElg-c6Tpb33DQEOcImsptB3fQ3S2KFVr4Ap6naeG7NE2T4B607RLEzO1Sji-kTBK1YAHV2LUUzuz_kmLnnfJyLZxgHiQwXqdcnJdQK16f-4A6_V6jxOKk1jvBUbFNttBgKwQHEqcRxmHb0IX74TtJp9RLMAM-vah9MNAJ_cpKODsYjrYq95xvlV9mwAoBt97BzvhExwFx5zW4AhB6_d8RgEJg', caption: 'Kiwi — Fresh Sage Green Theme' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC3C3U6HKlBoI180FSBYRdkt9mZlDlELGJIsDtzq0uVgBjU6_GUPmv3Hi4P0lnZLCyOX1fNd23Pp2vKAc7zCMOdYZNuif2A3f5b8XOla-Sb4sONQvv14QDo8BYay6H9Z1-GSXRrDn6WIGLWZvxLo64HQXETIuxpMizqbdwSeVvqnMdcArRdbL6OKW02fs6Opz7_VuxdQ7rai2ppT5344dOujGTvQCvZENsNbwu4A7gUDWhtxXMswiH7PtlvWA', caption: 'All Four Flavor Themes Overview' }
+          ],
+          outcome: 'Delivered five cohesive theme variations on one unified web architecture ready for brand selection.',
+          prev: { key: 'mobile', name: 'Mobile App UI Mockups' },
+          next: { key: 'buildora', name: 'Buildora Construction Website' }
+        }
+      };
+
+      var RESULTS = {
+        buildora: [
+          '14 cohesive desktop web and authentication screens delivered in Figma',
+          'Unified navigation across marketing, pricing, and onboarding routes',
+          'Accessible contrast and reusable component tokens ready for handoff'
+        ],
+        basketball: [
+          'Scannable tabular standings and fixture cards replacing dense tables',
+          'Simplified top-level navigation for faster game-day lookups',
+          'Consistent card borders, spacing rhythm, and contrast verified'
+        ],
+        astral: [
+          'Completed responsive homepage verified across desktop and mobile',
+          'Clear above-the-fold service framing and quote inquiry pathways',
+          'Shared component tokens established for remaining pages in progress'
+        ],
+        skillnest: [
+          'Five cohesive pages covering discovery, onboarding, and team plans',
+          'Filterable course catalog cards with clear duration and skill tags',
+          'Structured individual vs. organization pricing comparison views'
+        ],
+        game: [
+          'Complete web concept designed from scratch with clear hierarchy',
+          'Above-the-fold uptime, latency, and support trust signals',
+          'Interactive-ready control panel showcase for quick plan selection'
+        ],
+        mobile: [
+          'Five complete 3-screen mobile app concepts across fintech, AI, and commerce',
+          'Both dark and light theme systems validated for mobile legibility',
+          'Crisp phone-framed mockups ready for stakeholder presentation'
+        ],
+        smoothie: [
+          'Five distinct fruit-inspired color themes unified under one layout grid',
+          'Product-first smoothie bowl framing verified across all five variations',
+          'Consistent top navigation and conversion CTA placement'
+        ]
+      };
+
+      var screensGrid = document.getElementById('cs-screens-grid');
+
+      function renderFiveScreenSlots(item) {
+        if (!screensGrid) return;
+        var slots = [];
+        for (var i = 0; i < 5; i++) {
+          slots.push(item.gallery[i] || null);
+        }
+
+        screensGrid.innerHTML = slots.map(function (slot, idx) {
+          var spanClass = idx === 0 ? 'md:col-span-2 ' : '';
+          var viewportHeight = idx === 0 ? 'h-72 sm:h-[420px] md:h-[520px]' : 'h-64 sm:h-[340px] md:h-[400px]';
+          var slotNum = '0' + (idx + 1) + ' / 05';
+
+          if (slot) {
+            var posClass = slot.fit === 'center' ? 'object-center' : 'object-top';
+            return '<article class="' + spanClass + 'screen-slot-card bg-white border border-line hover:border-accent rounded-lg overflow-hidden flex flex-col">' +
+              '<div class="flex items-center justify-between gap-md px-md md:px-lg py-3 border-b border-line bg-blush-light">' +
+                '<div class="flex items-center gap-2">' +
+                  '<div class="flex items-center gap-1.5 mr-xs" aria-hidden="true">' +
+                    '<span class="w-2.5 h-2.5 rounded-full bg-accent"></span>' +
+                    '<span class="w-2.5 h-2.5 rounded-full bg-rose"></span>' +
+                    '<span class="w-2.5 h-2.5 rounded-full bg-line"></span>' +
+                  '</div>' +
+                  '<h3 class="font-title text-title-md text-text">' + slot.caption + '</h3>' +
+                '</div>' +
+                '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-muted tabular-nums">' + slotNum + '</span>' +
+              '</div>' +
+              '<div class="w-full ' + viewportHeight + ' bg-white overflow-hidden">' +
+                '<img src="' + slot.src + '" alt="' + item.title + ' — ' + slot.caption + '" class="w-full h-full object-cover ' + posClass + ' block">' +
+              '</div>' +
+            '</article>';
+          }
+
+          return '<article class="' + spanClass + 'screen-slot-card bg-blush-light border border-line hover:border-accent rounded-lg overflow-hidden flex flex-col">' +
+            '<div class="flex items-center justify-between gap-md px-md md:px-lg py-3 border-b border-line bg-white/70">' +
+              '<span class="font-label text-label-md text-muted">Screen in progress</span>' +
+              '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-muted tabular-nums">' + slotNum + '</span>' +
+            '</div>' +
+            '<div class="w-full ' + viewportHeight + ' flex flex-col items-center justify-center p-lg text-center gap-sm">' +
+              '<span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-line text-plum" aria-hidden="true">' +
+                '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+                  '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>' +
+                  '<line x1="3" y1="9" x2="21" y2="9"></line>' +
+                  '<line x1="9" y1="21" x2="9" y2="9"></line>' +
+                '</svg>' +
+              '</span>' +
+              '<h3 class="font-title text-title-md text-text">' + item.title + '</h3>' +
+              '<p class="font-body text-body-md text-muted">More screens coming soon</p>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function loadCaseStudy(targetKey) {
+        var key = DATA[targetKey] ? targetKey : 'buildora';
+        var item = DATA[key];
+
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '?p=' + key);
+          }
+        } catch (err) {}
+
+        document.title = item.title + ' — Case Study | Iqra Ibrahim';
+        document.getElementById('cs-category').textContent = item.category;
+        document.getElementById('cs-title').textContent = item.title;
+        document.getElementById('cs-subtitle').textContent = item.subtitle;
+        document.getElementById('cs-hero-img').src = item.heroImg;
+        document.getElementById('cs-hero-img').alt = item.title + ' preview';
+        document.getElementById('cs-overview').textContent = item.overview;
+        document.getElementById('cs-problem').textContent = item.problem;
+        document.getElementById('cs-solution').textContent = item.solution;
+        document.getElementById('cs-role').textContent = item.role;
+        document.getElementById('cs-outcome').textContent = item.outcome;
+
+        document.getElementById('cs-tags').innerHTML = item.tags.map(function (t) {
+          return '<span class="px-md py-1 rounded-full bg-white border border-line font-label text-label-sm text-text">' + t + '</span>';
+        }).join('');
+
+        document.getElementById('cs-bullets').innerHTML = item.bullets.map(function (b) {
+          return '<li><strong class="text-text font-semibold">' + b[0] + ':</strong> ' + b[1] + '</li>';
+        }).join('');
+
+        document.getElementById('cs-process').innerHTML = item.process.map(function (p, idx) {
+          var stepNum = '0' + (idx + 1);
+          return '<div class="bg-blush-light/60 hover:bg-blush-light border border-line rounded-md transition-colors duration-state-change p-lg flex flex-col gap-sm">' +
+            '<span class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-plum">Phase ' + stepNum + '</span>' +
+            '<h3 class="font-title text-title-md text-text">' + p[0] + '</h3>' +
+            '<p class="font-body text-body-md text-muted">' + p[1] + '</p>' +
+            '</div>';
+        }).join('');
+
+        renderFiveScreenSlots(item);
+
+        // Final Result Bullet Points (No Edge Fading)
+        var resultItems = RESULTS[key] || RESULTS.buildora;
+        document.getElementById('cs-results-list').innerHTML = resultItems.map(function (text) {
+          return '<li class="flex items-start gap-sm bg-blush-light border border-line rounded-md p-md">' +
+            '<svg class="i text-plum shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>' +
+              '<polyline points="22 4 12 14.01 9 11.01"></polyline>' +
+            '</svg>' +
+            '<span class="font-body text-body-md text-text" data-design-text-token="body-md">' + text + '</span>' +
+          '</li>';
+        }).join('');
+
+        // Other Case Studies Grid
+        var otherKeys = Object.keys(DATA).filter(function (k) { return k !== key; }).slice(0, 3);
+        var otherGrid = document.getElementById('cs-other-grid');
+        if (otherGrid) {
+          otherGrid.innerHTML = otherKeys.map(function (k) {
+            var o = DATA[k];
+            return '<a href="case_study_detail.html?p=' + k + '" data-case-key="' + k + '" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card group relative h-80 md:h-96 bg-white border border-line hover:border-accent rounded-lg overflow-hidden flex flex-col justify-between p-lg focus-visible:outline-2 focus-visible:outline-plum">' +
+              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media absolute inset-0 w-full h-full object-cover object-center">' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-text/90 via-text/45 to-text/10 pointer-events-none"></div>' +
+              '<div class="relative z-10 flex justify-end">' +
+                '<span class="w-11 h-11 rounded-full bg-white/95 border border-line flex items-center justify-center text-text group-hover:text-plum group-hover:border-accent transition-colors duration-state-change shrink-0" aria-hidden="true">' +
+                  '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<line x1="7" y1="17" x2="17" y2="7"></line>' +
+                    '<polyline points="7 7 17 7 17 17"></polyline>' +
+                  '</svg>' +
+                '</span>' +
+              '</div>' +
+              '<div class="relative z-10 flex flex-col gap-xs">' +
+                '<h3 class="font-title text-title-lg text-white" data-design-text-token="title-lg">' + o.title + '</h3>' +
+                '<p class="card-subtext font-body text-body-md text-white/90" data-design-text-token="body-md">' + o.overview + '</p>' +
+              '</div>' +
+            '</a>';
+          }).join('');
+
+          otherGrid.querySelectorAll('a[data-case-key]').forEach(function (card) {
+            card.addEventListener('click', function (e) {
+              e.preventDefault();
+              loadCaseStudy(card.getAttribute('data-case-key'));
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          });
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var hashKey = (window.location.hash || '').replace(/^#/, '');
+      var storedKey = '';
+      try { storedKey = sessionStorage.getItem('stitch_site_case_key') || ''; } catch (e) {}
+      if (!storedKey) { try { storedKey = localStorage.getItem('stitch_site_case_key') || ''; } catch (e) {} }
+      var initialKey = params.get('p') || (DATA[hashKey] ? hashKey : '') || (DATA[storedKey] ? storedKey : '') || 'buildora';
+      loadCaseStudy(initialKey);
+    })();
+  </script>
+
+
+</body></html>
