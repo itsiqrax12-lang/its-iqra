@@ -191,7 +191,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Primary Hero Preview -->
         <div class="w-full h-72 sm:h-[420px] md:h-[520px] rounded-lg overflow-hidden bg-white border border-line">
-          <img id="cs-hero-img" src="assets/buildora_construction_hero_mockup.jpg" alt="Buildora Construction Website preview" class="w-full h-full object-contain object-center bg-blush-light block">
+          <img id="cs-hero-img" src="assets/buildora_construction_hero_mockup.jpg" alt="Buildora Construction Website preview" class="w-full h-full object-cover object-center block">
         </div>
       </div>
     </section>
@@ -407,7 +407,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             { src: 'assets/buildora_home_screen.jpg', caption: 'Home', fit: 'center' },
             { src: 'assets/buildora/design-system.jpg', caption: 'Design System' },
             { src: 'assets/buildora_features_screen.jpg', caption: 'Features & Command Center', fit: 'center' },
-            { src: 'assets/buildora_pricing_screen.jpg', caption: 'Pricing & Plans — Starter, Business and Enterprise', fit: 'center' },
+            { src: 'assets/buildora_pricing_screen.jpg', caption: 'Pricing', fit: 'center' },
             { src: 'assets/buildora/auth-signup.jpg', caption: 'Sign up' }
           ],
           outcome: 'Delivered a cohesive 14-screen desktop web and authentication package ready for engineering handoff.',
@@ -543,8 +543,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           title: 'Mobile App UI Mockups',
           subtitle: 'A curated showcase of high-fidelity mobile app interfaces spanning fintech, AI food assistance, fresh ordering, and social challenges.',
           tags: ['Mobile Apps', 'iOS UI', 'Dark & Light Mode'],
-          heroImg: 'assets/finance_app_dark_mode/screen.png',
-          overview: 'Five mobile app screen collections presented with clear visual hierarchy across fintech, AI food assistance, fresh ordering, and social engagement.',
+          heroImg: '',
+          overview: 'Five complete mobile app screen sets designed with crisp phone framing, clear visual hierarchy, and focused single-hand task flows.',
           bullets: [
             ['Dual-theme Fintech', 'Dark and light mode banking flows for balance checking, analytics, and transfers.'],
             ['AI & Commerce flows', 'Conversational food label assistant and one-tap fresh fruit ordering screens.'],
@@ -559,13 +559,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             ['Device Framing', 'Presented every three-screen flow inside crisp, high-resolution phone mockups.']
           ],
           gallery: [
-            { src: 'assets/finance_app_dark_mode/screen.png', caption: 'Fintech — Dark Mode Dashboard', fit: 'center' },
-            { src: 'assets/finance_app_light_mode/screen.png', caption: 'Fintech — Light Mode Screens', fit: 'center' },
-            { src: 'assets/concept_ai_chatbot/screen.png', caption: 'AI Food Assistant — Chat & Analysis', fit: 'center' },
-            { src: 'assets/concept_fruit_drink_ordering/screen.png', caption: 'Fresh Ordering — Fruit Delivery', fit: 'center' },
-            { src: 'assets/image_0f8983.png.png', caption: 'Social Engagement — Creator & Challenge Feed', fit: 'center' }
-          ],
-          outcome: 'Presented five high-fidelity mobile app screen collections for review and further prototyping.',
+            ],
+          outcome: 'Delivered five high-fidelity mobile app mockup suites ready for interactive prototyping and engineering handoff.',
           prev: { key: 'game', name: 'Game Server Hosting Website' },
           next: { key: 'smoothie', name: 'Smoothie' }
         },
@@ -669,7 +664,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-muted tabular-nums">' + slotNum + '</span>' +
               '</div>' +
               '<div class="w-full ' + viewportHeight + ' bg-white overflow-hidden">' +
-                '<img src="' + slot.src + '" alt="' + item.title + ' — ' + slot.caption + '" loading="lazy" class="w-full h-full object-contain bg-blush-light ' + posClass + ' block">' +
+                '<img src="' + slot.src + '" alt="' + item.title + ' — ' + slot.caption + '" class="w-full h-full object-cover ' + posClass + ' block">' +
               '</div>' +
             '</article>';
           }
@@ -754,7 +749,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           otherGrid.innerHTML = otherKeys.map(function (k) {
             var o = DATA[k];
             return '<a href="case_study_detail.html?p=' + k + '" data-case-key="' + k + '" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card group relative h-80 md:h-96 bg-white border border-line hover:border-accent rounded-lg overflow-hidden flex flex-col justify-between p-lg focus-visible:outline-2 focus-visible:outline-plum">' +
-              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media absolute inset-0 w-full h-full object-contain bg-blush-light object-center">' +
+              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media absolute inset-0 w-full h-full object-cover object-center">' +
               '<div class="absolute inset-0 bg-gradient-to-t from-text/90 via-text/45 to-text/10 pointer-events-none"></div>' +
               '<div class="relative z-10 flex justify-end">' +
                 '<span class="w-11 h-11 rounded-full bg-white/95 border border-line flex items-center justify-center text-text group-hover:text-plum group-hover:border-accent transition-colors duration-state-change shrink-0" aria-hidden="true">' +
