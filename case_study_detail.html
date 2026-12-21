@@ -405,7 +405,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ],
           gallery: [
             { src: 'assets/buildora_home_screen.jpg', caption: 'Home', fit: 'center' },
-            { src: 'assets/buildora/design-system.jpg', caption: 'Design System' },
             { src: 'assets/buildora_features_screen.jpg', caption: 'Features & Command Center', fit: 'center' },
             { src: 'assets/buildora_pricing_screen.jpg', caption: 'Pricing', fit: 'center' },
             { src: 'assets/buildora/auth-signup.jpg', caption: 'Sign up' }
@@ -436,10 +435,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ],
           gallery: [
             { src: 'assets/basketball_uhr_hero_mockup.jpg', caption: 'After — Desktop & Mobile Hub', fit: 'center' },
-            { src: 'assets/basketball_uhr_before_redesign.jpg', caption: 'Before — Legacy Recreation League' },
             { src: 'assets/basketball_uhr_schedule_screen.png', caption: 'After — Upcoming Matches & Results' },
             { src: 'assets/basketball_uhr_standings_screen.png', caption: 'After — Scannable League Standings' },
-            { src: 'assets/basketball_uhr_athlete_profile.jpg', caption: 'After — Mobile Player Profile', fit: 'center' }
+            { src: 'assets/basketball_uhr_athlete_profile.jpg', caption: 'After — Mobile Player Profile', fit: 'center' },
+            { src: 'assets/basketball_uhr_before_redesign.jpg', caption: 'Before — Legacy Recreation League' }
           ],
           outcome: 'Replaced the crowded legacy layout with a structured, high-contrast web interface that surfaces schedules and standings cleanly.',
           prev: { key: 'buildora', name: 'Buildora Construction Website' },
@@ -664,7 +663,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-muted tabular-nums">' + slotNum + '</span>' +
               '</div>' +
               '<div class="w-full ' + viewportHeight + ' bg-white overflow-hidden">' +
-                '<img src="' + slot.src + '" alt="' + item.title + ' — ' + slot.caption + '" class="w-full h-full object-contain ' + posClass + ' block">' +
+                '<img src="' + slot.src + '" alt="' + item.title + ' — ' + slot.caption + '" class="w-full h-full object-fill ' + posClass + ' block">' +
               '</div>' +
             '</article>';
           }
@@ -749,7 +748,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           otherGrid.innerHTML = otherKeys.map(function (k) {
             var o = DATA[k];
             return '<a href="case_study_detail.html?p=' + k + '" data-case-key="' + k + '" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card group relative h-80 md:h-96 bg-white border border-line hover:border-accent rounded-lg overflow-hidden flex flex-col justify-between p-lg focus-visible:outline-2 focus-visible:outline-plum">' +
-              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media absolute inset-0 w-full h-full object-contain object-center">' +
+              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media absolute inset-0 w-full h-full object-fill object-center">' +
               '<div class="absolute inset-0 bg-gradient-to-t from-text/90 via-text/45 to-text/10 pointer-events-none"></div>' +
               '<div class="relative z-10 flex justify-end">' +
                 '<span class="w-11 h-11 rounded-full bg-white/95 border border-line flex items-center justify-center text-text group-hover:text-plum group-hover:border-accent transition-colors duration-state-change shrink-0" aria-hidden="true">' +
