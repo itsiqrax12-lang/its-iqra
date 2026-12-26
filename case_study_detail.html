@@ -461,9 +461,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             { src: 'assets/astral_construction_after_desktop.jpg', caption: 'After — Desktop Mockup', fit: 'center' },
             { src: 'assets/astral_construction_before_redesign.jpg', caption: 'Before — Legacy Homepage' },
             { src: 'assets/astral_construction_after_desktop.jpg', caption: 'After — Full Desktop Layout' },
-            { src: 'assets/astral_construction_projects_screen.jpg', caption: 'After — Featured Projects Grid', fit: 'center' },
-            { src: 'assets/astral_construction_mobile_screen.jpg', caption: 'After — Responsive Mobile View', fit: 'center' }
-          ],
+            { src: 'assets/astral_construction_projects_screen.jpg', caption: 'After — Featured Projects Grid', fit: 'center' }, { src: 'assets/astral_construction_mobile_screen.jpg', caption: 'Responsive Mobile View', fit: 'center' },
+            ],
           outcome: 'The homepage is complete and responsive, establishing the visual system across desktop and mobile.',
           prev: { key: 'basketball', name: 'Basketball UHR Redesign Project' },
           next: { key: 'skillnest', name: 'Skill Nest Learning Platform' }
@@ -656,7 +655,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-white border border-line font-label text-label-sm text-muted tabular-nums">' + slotNum + '</span>' +
               '</div>' +
               '<div class="w-full ' + viewportHeight + ' bg-white overflow-hidden">' +
-                '<img src="' + slot.src + '" alt="' + item.title + ' — ' + slot.caption + '" class="w-full h-full object-fill ' + posClass + ' block">' +
+                '<img src="' + slot.src + '" alt="' + item.title + ' — ' + slot.caption + '" class="w-full h-full object-cover ' + posClass + ' block">' +
               '</div>' +
             '</article>';
           }
@@ -741,7 +740,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           otherGrid.innerHTML = otherKeys.map(function (k) {
             var o = DATA[k];
             return '<a href="case_study_detail.html?p=' + k + '" data-case-key="' + k + '" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card group relative h-80 md:h-96 bg-white border border-line hover:border-accent rounded-lg overflow-hidden flex flex-col justify-between p-lg focus-visible:outline-2 focus-visible:outline-plum">' +
-              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media absolute inset-0 w-full h-full object-fill object-center">' +
+              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media absolute inset-0 w-full h-full object-cover object-center">' +
               '<div class="absolute inset-0 bg-gradient-to-t from-text/90 via-text/45 to-text/10 pointer-events-none"></div>' +
               '<div class="relative z-10 flex justify-end">' +
                 '<span class="w-11 h-11 rounded-full bg-white/95 border border-line flex items-center justify-center text-text group-hover:text-plum group-hover:border-accent transition-colors duration-state-change shrink-0" aria-hidden="true">' +

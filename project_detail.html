@@ -625,13 +625,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   '<h3 class="font-title text-title-lg ' + titleClass + '" data-design-text-token="title-lg">' + g.title + '</h3>' +
                 '</div>' +
                 '<div class="w-full max-w-[235px] sm:max-w-[245px] aspect-[9/19] mx-auto rounded-[24px] border-[6px] border-[#1E191B] bg-[#1E191B] overflow-hidden shadow-xl">' +
-                  '<img src="' + g.src + '" alt="' + g.title + '" class="w-full h-full object-fill object-top block">' +
+                  '<img src="' + g.src + '" alt="' + g.title + '" class="w-full h-full object-cover object-top block">' +
                 '</div>' +
               '</article>';
             }
             var fitClass = g.fitClass || 'object-center';
             return '<article class="project-card group relative h-80 md:h-96 bg-white border border-line hover:border-accent rounded-lg overflow-hidden flex flex-col justify-end p-lg">' +
-              '<img src="' + g.src + '" alt="' + g.title + '" class="project-media absolute inset-0 w-full h-full object-fill ' + fitClass + '">' +
+              '<img src="' + g.src + '" alt="' + g.title + '" class="project-media absolute inset-0 w-full h-full object-cover ' + fitClass + '">' +
               '<div class="absolute inset-0 bg-gradient-to-t from-text/90 via-text/45 to-text/10 pointer-events-none"></div>' +
               '<div class="relative z-10 flex flex-col gap-xs">' +
                 '<h3 class="font-title text-title-lg text-white" data-design-text-token="title-lg">' + g.title + '</h3>' +
@@ -647,7 +647,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           var o = DATA[k];
           return '<a href="project_detail.html?p=' + k + '" data-project-key="' + k + '" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card group bg-white border border-line hover:border-accent rounded-lg overflow-hidden flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-plum">' +
             '<div class="w-full aspect-[16/10] overflow-hidden border-b border-line bg-blush-light">' +
-              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media w-full h-full object-fill object-center block">' +
+              '<img src="' + o.heroImg + '" alt="' + o.title + ' preview" class="project-media w-full h-full object-cover object-center block">' +
             '</div>' +
             '<div class="flex items-center justify-between gap-md p-lg">' +
               '<h3 class="font-title text-title-lg text-text" data-design-text-token="title-lg">' + o.title + '</h3>' +
